@@ -44,8 +44,11 @@ router.use(function checkToken(req, res, next) {
 })
 
 router.route("/").get((req, res) => {
+    const remoteURL = `${req.protocol}://${req.get("host")}`
+
     res.render("home", {
-        TARGETS
+        TARGETS,
+        remoteURL
     })
 })
 
